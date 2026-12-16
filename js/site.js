@@ -45,6 +45,9 @@
         ["rep.phone", phones.length ? phones.map(tel).join("<br>") : todo],
         ["rep.email", mails.length ? mails.map(em).join("<br>") : todo],
         ["rep.hours", has(hours) ? esc(hours) : todo]];
+      const sr = R.showroom && (R.showroom[lang] || R.showroom.en);
+      if (has(sr)) rows.push(["rep.showroom", esc(sr)]);
+      if (has(R.website)) rows.push(["rep.website", `<a href="${esc(R.website)}" target="_blank" rel="noopener">${esc(R.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))} ↗</a>`]);
       dl.innerHTML = rows.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>`).join("");
     }
     const rm = $("#repMail");

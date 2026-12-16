@@ -1,15 +1,18 @@
 /* ModuHome site settings — edit these. */
 window.MODU_CONFIG = {
-  email: "samples@example.com",
-  phone: "+371 0000 0000",
+  email: "info@vinylx.lv",
+  phone: "+371 29 777 222",
   maxSamples: 8,
   rep: {
-    company: "",
-    regNo: "",
-    address: ["Krustpils iela", "Rīga, Latvija"],
-    phones: [""],
-    emails: [""],
-    hours: { en: "", lv: "" },
+    company: "SIA FREKO",
+    regNo: "Reg. No. 40003091957 · VAT LV40003091957",
+    address: ["Krustpils iela 93", "Rīga, LV-1057", "Latvija"],
+    phones: ["+371 29 130 860", "+371 29 777 222"],
+    emails: ["info@vinylx.lv"],
+    hours: { en: "Mon–Fri 9:00–18:00 · Sat 10:00–15:00", lv: "P.–Pk. 9:00–18:00 · S. 10:00–15:00" },
+    showroom: { en: "Shopping centre “Ozols”, Mazā Rencēnu iela 1, Rīga · daily 9:00–21:00 (samples only, no sales)",
+                lv: "T/C “Ozols”, Mazā Rencēnu iela 1, Rīga · katru dienu 9:00–21:00 (tikai paraugi, netirgo)" },
+    website: "https://www.vinylx.lv/",
     photo: ""
   },
   inStock: [],
