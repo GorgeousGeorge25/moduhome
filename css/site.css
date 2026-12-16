@@ -1,0 +1,114 @@
+/* v0.5.0 — shared header (always on screen), representative block, stock badge.
+   Loaded after css/style.css on every page and overrides its nav rules. */
+
+/* ---------- header: one solid bar that never hides ---------- */
+:root{--bar-h:64px;--sub-h:0px;--nav-total:calc(var(--bar-h) + var(--sub-h))}
+.nav,.nav.is-solid,.nav:not(.is-solid){display:block;height:auto;padding:0;gap:0;transform:none!important;color:var(--ink);text-shadow:none;
+  background:rgba(242,238,231,.94);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav{--lang-bg:var(--ink);--lang-fg:var(--paper)}
+.nav__bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--bar-h);
+  padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left))}
+.nav__links{display:flex;align-items:center;gap:26px}
+.nav__links a::after{display:none}
+.nav__cats{display:flex;align-items:center;gap:6px;padding-right:20px;border-right:1px solid var(--line)}
+/* the three product groups: the most visible thing in the bar */
+.nav__cat{font:600 14px/1 var(--sans)!important;letter-spacing:.01em!important;padding:10px 12px!important;border-radius:999px;transition:background .25s,color .25s}
+.nav__cat:hover{background:var(--paper-3)}
+.nav__cat.is-active{background:var(--ink);color:var(--paper)}
+.nav__viz,.nav__ddbtn{font:500 13px/1 var(--sans);letter-spacing:.04em;padding:8px 0}
+.nav__viz:hover,.nav__ddbtn:hover{color:var(--accent-ink)}
+.nav__dd{position:relative}
+.nav__ddbtn{display:flex;align-items:center;gap:7px;color:inherit}
+.nav__ddbtn i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
+.nav__panel{position:absolute;top:calc(100% + 14px);left:-18px;min-width:220px;display:grid;padding:10px;background:var(--paper);border-radius:10px;
+  box-shadow:0 18px 50px rgba(20,18,15,.18),0 0 0 1px var(--line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--ease),visibility .25s}
+.nav__panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px} /* keeps hover alive across the gap */
+.nav__panel a{font:500 14px/1 var(--sans)!important;letter-spacing:0!important;padding:12px 12px!important;border-radius:6px}
+.nav__panel a:hover,.nav__panel a.is-active{background:var(--paper-2);color:var(--accent-ink)}
+.nav__dd.is-open .nav__panel{opacity:1;visibility:visible;transform:none}
+.nav__dd.is-open .nav__ddbtn i{transform:translateY(1px) rotate(-135deg)}
+@media (hover:hover) and (pointer:fine){
+  .nav__dd:hover .nav__panel,.nav__dd:focus-within .nav__panel{opacity:1;visibility:visible;transform:none}
+  .nav__dd:hover .nav__ddbtn i{transform:translateY(1px) rotate(-135deg)}
+}
+.nav__tools{gap:12px}
+.nav__rep{display:flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--accent);color:#fff;font:600 12px/1 var(--sans);letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;transition:background .3s}
+.nav__rep:hover,.nav__rep.is-active{background:var(--accent-ink)}
+.nav__rep-s{display:none}
+/* phones / tablets: product groups get their own row under the bar, always visible */
+.nav__sub{display:none}
+.menu{padding-top:calc(var(--nav-total) + 28px)}
+
+@media (max-width:1360px){ .nav__viz{display:none} .nav__links{gap:20px} }
+@media (max-width:1180px){ .nav__rep-l{display:none} .nav__rep-s{display:inline} .nav__cats{padding-right:14px} }
+@media (max-width:1060px){
+  :root{--sub-h:44px}
+  .nav__links{display:none}
+  .burger{display:block}
+  .nav__sub{display:flex;justify-content:center;gap:4px;height:var(--sub-h);align-items:center;padding:0 10px 6px;overflow-x:auto;scrollbar-width:none}
+  .nav__sub::-webkit-scrollbar{display:none}
+  .nav__sub a{flex:none;font:600 13px/1 var(--sans);padding:9px 13px;border-radius:999px;background:var(--paper-2);white-space:nowrap}
+  .nav__sub a.is-active{background:var(--ink);color:var(--paper)}
+}
+@media (max-width:640px){
+  :root{--bar-h:56px}
+  .nav__rep{height:34px;padding:0 12px;font-size:11px}
+  .nav__sub{justify-content:flex-start;gap:6px}
+  .nav__sub a{font-size:12px;padding:9px 11px}
+}
+@media (max-width:420px){
+  .nav__bar{gap:8px;padding:0 14px}
+  .nav__tools{gap:6px}
+  .brand{font-size:19px;gap:7px} .brand__mark{width:20px;height:20px}
+  .lang button{padding:6px 7px}
+  .nav__rep{padding:0 10px;letter-spacing:.04em}
+  .burger{width:34px}
+}
+@media (max-width:340px){ .nav__rep{display:none} }
+
+/* everything that sat under the old 76px see-through bar now starts below the solid bar */
+:root{--nav-h:var(--nav-total)}
+section[id],figure[id]{scroll-margin-top:var(--nav-total)}
+.hero{height:calc(100svh - var(--nav-total));margin-top:var(--nav-total)}
+.hero__inner{padding-top:0}
+
+/* menu (burger) on the dark overlay: grouped, smaller type */
+body.menu-open .nav.is-solid{color:var(--ink);background:rgba(242,238,231,.97);box-shadow:0 1px 0 var(--line);--lang-bg:var(--ink);--lang-fg:var(--paper)}
+.menu{align-items:flex-start;overflow-y:auto}
+.menu nav{gap:0;max-width:640px}
+.menu .menu__h{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);margin:22px 0 6px}
+.menu .menu__h:first-child{margin-top:0}
+.menu a.menu__big{font:400 clamp(28px,7.4vw,44px)/1.15 var(--serif)}
+.menu .menu__row{display:flex;flex-wrap:wrap;gap:4px 18px;padding:6px 0 4px}
+.menu .menu__row a{font:500 15px/1 var(--sans);border:0;padding:8px 0;transform:none;opacity:1}
+.menu a.menu__rep{margin-top:22px;align-self:flex-start;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;
+  padding:16px 22px;border-radius:999px;border:0}
+
+/* ---------- representative ---------- */
+.rep{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,6vw,90px);align-items:center;padding:clamp(80px,12vw,150px) var(--pad);
+  background:var(--paper);color:var(--ink)}
+.rep .sec-lead{max-width:640px;margin-bottom:34px}
+.rep__dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 40px;margin:0 0 38px}
+.rep__dl div{border-top:1px solid var(--line);padding-top:14px}
+.rep__dl dt{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.rep__dl dd{margin:0;font-size:17px;line-height:1.5}
+.rep__dl dd small{display:block;font-size:13px;color:var(--muted)}
+.rep__dl a:hover{color:var(--accent-ink)}
+.rep__map{display:table;margin-top:8px;font-size:13px;color:var(--accent-ink);border-bottom:1px solid currentColor}
+.rep .todo{color:var(--muted);font-style:italic;font-size:15px}
+.rep__photo{margin:0;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--paper-2)}
+.rep__photo img{width:100%;height:100%;object-fit:cover}
+.rep__ph{height:100%;display:grid;place-content:center;justify-items:center;gap:16px;color:var(--muted);text-align:center;padding:30px;
+  background:repeating-linear-gradient(135deg,var(--paper-2) 0 18px,var(--paper-3) 18px 19px)}
+.rep__ph svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.rep__ph span{font:500 13px/1.4 var(--sans);letter-spacing:.04em}
+@media (max-width:900px){ .rep{grid-template-columns:1fr} .rep__photo{aspect-ratio:16/10} }
+
+/* home page: the dark sections keep their own colours; the representative block is light */
+.home .rep{background:var(--paper)}
+
+/* ---------- stock badge ---------- */
+.card__stock{position:absolute;left:10px;top:10px;z-index:2;font:600 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:#2f6b3f;color:#fff;
+  padding:7px 9px;border-radius:999px}
+#qvTags .stock{background:#2f6b3f;color:#fff;border-color:#2f6b3f}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ModuHome — How our SPC floors and wall panels are made</title>
+<meta name="description" content="ModuHome: SPC flooring and wall panels from automated production lines with an in-house testing laboratory. See the factory, the quality checks and the certificates.">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/factory/film/factory-poster.jpg">
+<link rel="stylesheet" href="css/style.css?v=0.5.0">
+<link rel="stylesheet" href="css/site.css?v=0.5.0">
+<link rel="stylesheet" href="css/home.css?v=0.5.0">
+</head>
+<body class="home">
+
+<!-- Header: one bar on every page, always on screen (customer feedback 2026-12-11) -->
+<header class="nav is-solid" id="nav">
+  <div class="nav__bar">
+    <a href="index.html" class="brand" aria-label="ModuHome home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="12" height="26" rx="1"/><rect x="17" y="3" width="12" height="12" rx="1"/><rect x="17" y="17" width="12" height="12" rx="1"/></svg>
+      <span>Modu<em>Home</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__cats"><a href="products.html?cat=floor#showroom" data-cat="floor" class="nav__cat" data-i18n="cat.floor">SPC flooring</a><a href="products.html?cat=wall#showroom" data-cat="wall" class="nav__cat" data-i18n="cat.wall">SPC wall panels</a><a href="products.html?cat=acoustic#showroom" data-cat="acoustic" class="nav__cat" data-i18n="cat.acoustic">Acoustic panels</a></div>
+      <div class="nav__dd" id="factoryDD">
+        <button type="button" class="nav__ddbtn" aria-expanded="false" aria-controls="factoryPanel"><span data-i18n="nav.factorymenu">Factory</span><i aria-hidden="true"></i></button>
+        <div class="nav__panel" id="factoryPanel">
+          <a href="index.html#process" data-i18n="nav.process">How it's made</a>
+          <a href="index.html#quality" data-i18n="nav.quality">Quality control</a>
+          <a href="index.html#certificates" data-i18n="nav.certs">Certificates</a>
+          <a href="index.html#people" data-i18n="nav.people">People</a>
+        </div>
+      </div>
+      <a href="products.html#visualiser" class="nav__viz" data-i18n="nav.visualiser2">Room visualiser</a>
+    </nav>
+    <div class="nav__tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="lv">LV</button><button type="button" data-lang="en" class="is-on">EN</button>
+      </div>
+      <a href="#representative" class="nav__rep"><span class="nav__rep-l" data-i18n="nav.rep">Representative in Europe</span><span class="nav__rep-s" data-i18n="nav.contactus">Contact us</span></a>
+      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="nav__sub" aria-label="Products"><a href="products.html?cat=floor#showroom" data-cat="floor" class="" data-i18n="cat.floor">SPC flooring</a><a href="products.html?cat=wall#showroom" data-cat="wall" class="" data-i18n="cat.wall">SPC wall panels</a><a href="products.html?cat=acoustic#showroom" data-cat="acoustic" class="" data-i18n="cat.acoustic">Acoustic panels</a></nav>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav>
+    <p class="menu__h" data-i18n="nav.products">Products</p>
+    <a href="products.html?cat=floor#showroom" data-cat="floor" class="menu__big" data-i18n="cat.floor">SPC flooring</a><a href="products.html?cat=wall#showroom" data-cat="wall" class="menu__big" data-i18n="cat.wall">SPC wall panels</a><a href="products.html?cat=acoustic#showroom" data-cat="acoustic" class="menu__big" data-i18n="cat.acoustic">Acoustic panels</a>
+    <a href="products.html#showroom" data-cat="all" class="menu__big" data-i18n="nav.allproducts">All products</a>
+    <a href="products.html#visualiser" class="menu__big" data-i18n="nav.visualiser2">Room visualiser</a>
+    <p class="menu__h" data-i18n="nav.factorymenu">Factory</p>
+    <div class="menu__row">
+      <a href="index.html#process" data-i18n="nav.process">How it's made</a>
+      <a href="index.html#quality" data-i18n="nav.quality">Quality control</a>
+      <a href="index.html#certificates" data-i18n="nav.certs">Certificates</a>
+      <a href="index.html#people" data-i18n="nav.people">People</a>
+    </div>
+    <a href="#representative" class="menu__rep" data-i18n="nav.rep">Representative in Europe</a>
+  </nav>
+</div>
+
+<main>
+<!-- HERO: factory film -->
+<section class="hero hhero" id="top">
+  <div class="hero__media hhero__media" id="heroMedia">
+    <video id="film" muted loop playsinline preload="metadata" poster="assets/factory/film/factory-poster.jpg" aria-hidden="true">
+      <source src="assets/factory/film/factory-720.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="assets/factory/film/factory.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero__shade"></div>
+  <div class="hero__inner">
+    <p class="eyebrow hero__eyebrow" data-i18n="home.eyebrow">ModuHome · Manufacturing &amp; quality</p>
+    <h1 class="hero__title" data-i18n-html="home.title">Made on the line.<br><em>Proven in the lab.</em></h1>
+    <p class="hero__lead" data-i18n="home.lead"></p>
+    <div class="hero__cta">
+      <a href="products.html" class="btn btn--light" data-i18n="home.cta1">Explore products</a>
+      <a href="#process" class="btn btn--ghost" data-i18n="home.cta2">See how it's made</a>
+    </div>
+  </div>
+  <div class="hhero__meta">
+    <button type="button" class="hhero__play" id="filmBtn" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="home.pause">Pause film</span></button>
+    <span class="hhero__label" data-i18n="home.film">Factory film</span>
+  </div>
+  <a href="#process" class="scroll-cue" aria-label="Scroll"><span></span></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+<!-- PROCESS -->
+<section class="hproc" id="process">
+  <header class="sec-head">
+    <p class="eyebrow" data-i18n="proc.eyebrow">How it's made</p>
+    <h2 class="sec-title reveal-words" data-i18n-html="proc.title"></h2>
+  </header>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<figure class="hbreak" id="hbreak">
+  <div class="hbreak__img" data-full="assets/factory/full/conveyor.jpg" style="background-image:url('assets/factory/web/conveyor.jpg')"></div>
+  <figcaption data-i18n="proc.break">Finished planks leaving the line</figcaption>
+</figure>
+
+<!-- QUALITY -->
+<section class="hq" id="quality">
+  <header class="sec-head sec-head--row">
+    <div>
+      <p class="eyebrow" data-i18n="q.eyebrow">Quality control</p>
+      <h2 class="sec-title reveal-words" data-i18n-html="q.title"></h2>
+    </div>
+    <p class="sec-lead" data-i18n="q.lead"></p>
+  </header>
+  <div class="hq__grid" id="qGrid"></div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="hc" id="certificates">
+  <header class="sec-head">
+    <p class="eyebrow" data-i18n="c.eyebrow">Certificates &amp; test reports</p>
+    <h2 class="sec-title reveal-words" data-i18n-html="c.title"></h2>
+    <p class="sec-lead" data-i18n="c.lead"></p>
+  </header>
+  <div class="hc__grid" id="certGrid"></div>
+</section>
+
+<!-- PEOPLE -->
+<section class="hp" id="people">
+  <header class="sec-head">
+    <p class="eyebrow" data-i18n="p.eyebrow">People</p>
+    <h2 class="sec-title reveal-words" data-i18n-html="p.title"></h2>
+    <p class="sec-lead" data-i18n="p.lead"></p>
+  </header>
+  <div class="hp__grid" id="peopleGrid"></div>
+</section>
+
+<!-- CTA -->
+<section class="contact hcta" id="contact">
+  <div class="contact__bg" id="contactBg" style="background-image:url('assets/factory/web/film-planks.jpg')"></div>
+  <div class="contact__inner">
+    <p class="eyebrow" data-i18n="cta.eyebrow">The collections</p>
+    <h2 class="sec-title reveal-words" data-i18n-html="cta.title"></h2>
+    <p class="sec-lead" data-i18n="cta.lead"></p>
+    <div class="hero__cta">
+      <a class="btn btn--light" href="products.html" data-i18n="cta.open">Open the showroom</a>
+    </div>
+    <div class="hcta__cats">
+      <a href="products.html?cat=floor#showroom" data-i18n="cat.floor">SPC flooring</a>
+      <a href="products.html?cat=wall#showroom" data-i18n="cat.wall">SPC wall panels</a>
+      <a href="products.html?cat=acoustic#showroom" data-i18n="cat.acoustic">Acoustic panels</a>
+    </div>
+  </div>
+</section>
+<!-- REPRESENTATIVE (details come from MODU_CONFIG.rep in js/config.js, filled in by js/site.js) -->
+<section class="rep" id="representative">
+  <div class="rep__text">
+    <p class="eyebrow" data-i18n="rep.eyebrow">Official representative in Latvia and Europe</p>
+    <h2 class="sec-title reveal-words" data-i18n-html="rep.title">One contact for<br><em>all of Europe.</em></h2>
+    <p class="sec-lead" data-i18n="rep.lead"></p>
+    <dl class="rep__dl" id="repDl"></dl>
+    <div class="rep__cta"><a class="btn btn--dark" id="repMail" href="#" data-i18n="rep.ask">Ask for a price or samples</a></div>
+  </div>
+  <figure class="rep__photo" id="repPhoto"></figure>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">
+    <a href="#top" class="brand"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="12" height="26" rx="1"/><rect x="17" y="3" width="12" height="12" rx="1"/><rect x="17" y="17" width="12" height="12" rx="1"/></svg><span>Modu<em>Home</em></span></a>
+    <p data-i18n="ft.tag">Floors, walls and acoustics for calm, modern homes.</p>
+  </div>
+  <div class="footer__cols">
+    <div><h4 data-i18n="ft.products">Products</h4><a href="products.html?cat=floor#showroom" data-i18n="cat.floor">SPC flooring</a><a href="products.html?cat=wall#showroom" data-i18n="cat.wall">SPC wall panels</a><a href="products.html?cat=acoustic#showroom" data-i18n="cat.acoustic">Acoustic panels</a></div>
+    <div><h4 data-i18n="ft.company">Company</h4><a href="#process" data-i18n="nav.process">How it's made</a><a href="#quality" data-i18n="nav.quality">Quality control</a><a href="#certificates" data-i18n="nav.certs">Certificates</a></div>
+    <div><h4 data-i18n="ft.contact">Contact</h4><div id="ftContact"></div></div>
+  </div>
+  <p class="footer__credit"><span data-i18n="ft.credit"></span> <span>© <span id="year"></span> ModuHome</span></p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image" hidden>
+  <button class="lb__close qv__close" id="lbClose" data-i18n-aria="lb.close" aria-label="Close"><i></i><i></i></button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" data-i18n-aria="lb.prev" aria-label="Previous">‹</button>
+  <figure class="lb__fig">
+    <div class="lb__stage"><img id="lbImg" alt=""><span class="lb__spin" aria-hidden="true"></span></div>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb__nav lb__nav--next" id="lbNext" data-i18n-aria="lb.next" aria-label="Next">›</button>
+</div>
+
+<script src="js/config.js?v=0.5.0"></script>
+<script src="js/site.js?v=0.5.0"></script>
+<script src="js/i18n.js?v=0.5.0"></script>
+<script src="js/home.js?v=0.5.0"></script>
+</body>
+</html>
